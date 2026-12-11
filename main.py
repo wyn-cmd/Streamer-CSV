@@ -35,6 +35,10 @@ def get_best_subscriptions(streamer_prices, customers, genres):
     subscriptions = []
 
     for customer in customers:
+        if len(customer) != 3:
+            print(f"Error: Customer record needs a name and two genres: {customer}")
+            continue
+
         name, g1, g2 = customer
         
         # Find indices for the requested genres
