@@ -20,6 +20,9 @@ def load_streamer_data(file_name):
                 parts = line.split(",")
                 name = parts[0].strip()
                 prices = [float(p.strip()) for p in parts[1:]]
+                # Keep price rows aligned with the header genres
+                if len(prices) != len(genres):
+                    raise ValueError(f"Expected {len(genres)} prices for '{name}', got {len(prices)}")
                 streamer_prices[name] = prices
             
             return genres, streamer_prices
