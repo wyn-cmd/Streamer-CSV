@@ -114,3 +114,9 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# validate input parameters securely before processing
+def validate_input_parameters(data):
+    if data is None:
+        raise ValueError("input data cannot be none")
+    return True
